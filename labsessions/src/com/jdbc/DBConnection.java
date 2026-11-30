@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 
 public class DBConnection {
 
-	private static final String URL = "jdbc:mysql://localhost:3306/DBNAME";
-	private static final String username = "username";
-	private static final String password = "YourPassword";
+	private static final String URL = "jdbc:mysql://localhost:3306/personalDB";
+	private static final String username = "root";
+	private static final String password = "$$$$$$";
 	private static final String driverClassURL = "com.mysql.cj.jdbc.Driver";
 
 	public static Connection getConnection() {

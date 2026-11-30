@@ -24,4 +24,6 @@ public interface ProductsInterface {
 	public abstract boolean deleteAllProducts();
 //
 //	public abstract boolean deleteProductById(int id);
+	
+	
 }
