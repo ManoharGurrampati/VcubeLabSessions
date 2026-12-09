@@ -66,7 +66,6 @@ public class Tik_Tac_Toe {
 			} catch (NumberFormatException e) {
 				System.out.println("Please Enter Valid Input Only!");
 			}
-
 		}
 	}
 
@@ -108,6 +107,19 @@ public class Tik_Tac_Toe {
 		}
 
 		return false;
+	}
+
+	// Method that generates a random move for the computer.
+	public static int getComputerMove() {
+		int choice;
+
+		while (true) {
+			choice = (int) (Math.random() * 9) + 1;
+
+			if (checkFreeCell(choice)) {
+				return choice;
+			}
+		}
 	}
 
 	public static void main(String[] args) {
@@ -159,14 +171,62 @@ public class Tik_Tac_Toe {
 				}
 			}
 			case 2 -> {
-				System.out.println("Game is under development!");
+				int playerChoice;
+				boolean won = false;
+
+				sc.nextLine();
+
+				System.out.println("Enter your name:");
+				String player = sc.nextLine();
+
+				boardSetup();
+				displayBoard();
+
+				for (int move = 1; move <= 9; move++) {
+
+					if (move % 2 == 1) {
+
+						// Player's turn
+						playerChoice = getMove(player);
+						placeMove(playerChoice, 'X');
+
+					} else {
+
+						// Computer's turn
+						System.out.println("Computer is making its move...");
+
+						playerChoice = getComputerMove();
+
+						System.out.println("Computer selected: " + playerChoice);
+
+						placeMove(playerChoice, 'O');
+					}
+
+					displayBoard();
+
+					if (checkWinnerMove()) {
+
+						if (move % 2 == 1) {
+							System.out.println(player + " Congratulations!! You WON!");
+						} else {
+							System.out.println("Computer WON! Better luck next time.");
+						}
+
+						won = true;
+						break;
+					}
+				}
+
+				if (!won) {
+					System.out.println("Match Tie! Play Again.");
+				}
 			}
 			case 3 -> {
 				System.out.println("You Exited From The GAME...!");
 				return;
+			   }
 			}
-			}
-			System.out.println("Do You Want To Play Again? YES/No");
+			System.out.println("Do You Want To Play Again? YES/NO");
 
 			String selectedChoice = sc.next();
 			if (selectedChoice.equalsIgnoreCase("YES")) {
@@ -175,7 +235,7 @@ public class Tik_Tac_Toe {
 				System.out.println("Thank You For Playing!!");
 				status = false;
 			}
-			
+
 		} while (status);
 
 	}
